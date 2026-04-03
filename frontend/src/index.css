@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-950 text-gray-100 font-mono;
+  }
+}
+
+/* Yellow pulse when a message lands on a partition */
+@keyframes partition-flash {
+  0%   { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.8); }
+  70%  { box-shadow: 0 0 0 12px rgba(251, 191, 36, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+}
+
+.partition-active {
+  animation: partition-flash 0.5s ease-out;
+}
+
+/* Message sliding in from left when it arrives at a partition */
+@keyframes fly-in {
+  0%   { transform: translateX(-40px); opacity: 0; }
+  40%  { opacity: 1; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+.message-fly {
+  animation: fly-in 0.35s ease-out;
+}
+
+/* Consumer box flicker during rebalance */
+@keyframes rebalance-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+
+.rebalancing {
+  animation: rebalance-pulse 0.7s ease-in-out infinite;
+}
+
+/* Green glow on pipeline stage when active */
+@keyframes stage-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+  70%  { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+.stage-active {
+  animation: stage-pulse 0.6s ease-out;
+  @apply border-green-400 bg-green-900/40 text-green-300;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { @apply bg-gray-900; }
+::-webkit-scrollbar-thumb { @apply bg-gray-600 rounded; }
